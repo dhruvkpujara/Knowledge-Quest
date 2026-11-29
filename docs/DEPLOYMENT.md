@@ -12,7 +12,7 @@
 ## One-time repository-owner setup
 1. In Settings → Pages, set the source to Deploy from a branch, branch gh-pages, folder / (root).
 2. In Settings → Environments, create staging (no required reviewers) and production (add the intended reviewer; enable required reviewers if available on the plan/repository visibility).
-3. Protect main and staging with rulesets/branch protection: require pull requests, require the CI status check, block force pushes, and prevent deletion. Keep main free of direct pushes.
+3. Protect main and staging with rulesets/branch protection: require pull requests, require both the Quality Gates check (Lint, format, test, and build) and CodeQL check (Analyze JavaScript and TypeScript), block force pushes, and prevent deletion. Keep main free of direct pushes.
 4. Confirm Actions has permission to write repository contents so the deployment action can update gh-pages.
 5. After the first successful staging deploy, verify the staging URL. After production approval and deployment, verify the production URL.
 
