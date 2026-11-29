@@ -56,7 +56,9 @@ export default function App() {
         <div className="portal-list">
           {GAME_CONFIG.worlds.map((world) => (
             <div
-              className={`portal-item portal-item-${world.id} ${focusedPortal?.id === world.id ? "is-focused" : ""}`}
+              className={`portal-item portal-item-${world.id} ${
+                focusedPortal?.id === world.id ? "is-focused" : ""
+              }`}
               key={world.id}
               data-testid={`portal-${world.id}`}
             >
@@ -76,7 +78,11 @@ export default function App() {
           <span className="control-title">MOVE</span>
           <div className="key-cluster" aria-label="W A S D keys">
             <kbd>W</kbd>
-            <div><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
+            <div>
+              <kbd>A</kbd>
+              <kbd>S</kbd>
+              <kbd>D</kbd>
+            </div>
           </div>
         </div>
         <div className="control-divider" />
@@ -110,7 +116,9 @@ export default function App() {
               This world entrance is ready for its next development milestone. Your adventure will
               begin here.
             </p>
-            <button type="button" onClick={closeWorld}>Back to the Knowledge Hub</button>
+            <button type="button" onClick={closeWorld}>
+              Back to the Knowledge Hub
+            </button>
           </section>
         </div>
       ) : null}
