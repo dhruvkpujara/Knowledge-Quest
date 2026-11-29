@@ -30,7 +30,6 @@ test("Knowledge Hub interface remains usable at a mobile viewport", async ({ pag
 test("player can approach a portal and enter it with E", async ({ page }) => {
   await page.goto("/");
   const gameCanvas = page.getByTestId("knowledge-quest-canvas");
-  await gameCanvas.click({ position: { x: 640, y: 360 } });
   await gameCanvas.focus();
   await page.keyboard.down("w");
   await page.keyboard.down("d");
