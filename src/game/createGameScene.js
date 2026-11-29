@@ -103,6 +103,9 @@ export function createGameScene(container, callbacks = {}) {
       event.preventDefault();
     }
     keys.add(key);
+    if (["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright"].includes(key)) {
+      updateStatus("Movement controls active.");
+    }
     if (key === "e" && !event.repeat) {
       const nearest = findNearestPortal(player.position, hub.portals);
       if (nearest) callbacks.onPortalEnter?.(nearest.portal);
@@ -112,6 +115,7 @@ export function createGameScene(container, callbacks = {}) {
     if (handledKeyboardEvents.has(event)) return;
     handledKeyboardEvents.add(event);
     keys.delete(event.key.toLowerCase());
+    if (keys.size === 0) updateStatus("Explore the island · WASD to move.");
   };
   const onBlur = () => {
     clearKeys();
