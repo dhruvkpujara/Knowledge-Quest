@@ -32,12 +32,11 @@ test("player can approach a portal and enter it with E", async ({ page }) => {
   await page.getByTestId("knowledge-quest-canvas").focus();
   await page.keyboard.down("w");
   await page.keyboard.down("d");
-  await page.waitForTimeout(2000);
-  await page.keyboard.up("w");
-  await page.keyboard.up("d");
 
   const sciencePortal = page.getByTestId("portal-science");
-  await expect(sciencePortal.getByText("PRESS E")).toBeVisible({ timeout: 5_000 });
+  await expect(sciencePortal.getByText("PRESS E")).toBeVisible({ timeout: 4_500 });
+  await page.keyboard.up("w");
+  await page.keyboard.up("d");
   await page.keyboard.press("e");
   await expect(page.getByRole("dialog")).toContainText("Science");
 });
