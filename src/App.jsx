@@ -37,7 +37,7 @@ export default function App() {
             </span>
           ))}
         </div>
-        <p className="scene-status" role="status">{sceneStatus}</p>
+        <p className="scene-status" role="status">\n          {sceneStatus}\n        </p>
         <p className="milestone-note">Milestone 1 · 3D foundation in progress</p>
       </section>
     </main>
