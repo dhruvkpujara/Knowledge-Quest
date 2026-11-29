@@ -6,7 +6,7 @@
 3. Prettier check passes for application/config files.
 4. Vitest unit tests pass.
 5. Vite production build succeeds.
-6. Browser smoke tests are added before the first interactive gameplay milestone.
+6. CodeQL scans JavaScript/TypeScript on pull requests, protected branches, and a weekly schedule.\n7. Browser smoke tests are added before the first interactive gameplay milestone.
 
 ## Required review checks
 - Correctness against the linked Issue acceptance criteria.
