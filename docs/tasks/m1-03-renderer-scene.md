@@ -2,19 +2,24 @@
 
 - Issue: [#3](https://github.com/dhruvkpujara/Knowledge-Quest/issues/3)
 - Dependencies: #2
-- Goal: create a stable 3D world foundation.
+- Goal: provide a stable third-person 3D scene with a controlled render lifecycle.
+
+## Implemented modules
+- `src/game/createGameScene.js`: scene, perspective camera, renderer, lights, frame loop, resize observer, input lifecycle and disposal.
+- `src/worlds/createKnowledgeHub.js`: Hub environment composition.
+- `src/portals/createPortal.js`: portal meshes and label textures.
 
 ## Steps
-1. Create scene, background, and fog.
-2. Add a perspective camera with sensible framing.
-3. Add hemisphere and directional lighting.
-4. Configure capped device pixel ratio and shadow settings.
-5. Start a single render loop.
-6. Handle resize with ResizeObserver.
-7. Dispose renderer, listeners, geometries, and materials on unmount.
+1. Create scene background and distance fog.
+2. Add perspective camera and hemisphere/directional lighting.
+3. Configure tone mapping, capped pixel ratio and shadow map.
+4. Start exactly one requestAnimationFrame loop.
+5. Handle resize through ResizeObserver.
+6. Dispose listeners, observer, animation frame, textures, materials, geometries and renderer.
 
 ## Acceptance criteria
-- No blank canvas on supported WebGL browsers.
-- Resize and unmount do not leak listeners or GPU resources.
-- Frame loop is not duplicated by React remounts.
-- Visual verification is recorded separately from unit tests.
+- Renderer produces a visible canvas on supported WebGL browsers.
+- Camera and renderer respond to container resizing.
+- Scene loop is stopped and GPU resources are disposed on unmount.
+- Browser smoke tests detect page exceptions and missing canvas.
+- Automated and manual browser verification are reported separately.

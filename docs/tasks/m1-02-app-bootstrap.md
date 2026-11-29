@@ -2,22 +2,21 @@
 
 - Issue: [#2](https://github.com/dhruvkpujara/Knowledge-Quest/issues/2)
 - Dependencies: #1
-- Goal: establish a minimal working app without adding portal gameplay.
+- Goal: establish the React/Vite shell and a maintainable Three.js lifecycle.
 
-## Steps
-1. Confirm Node LTS and package manager policy.
-2. Configure React and Vite.
-3. Add Three.js as the rendering dependency.
-4. Create the React entry point and app shell.
-5. Add renderer mount/unmount lifecycle and responsive resize handling.
-6. Add ESLint, Prettier, and Vitest scripts.
-7. Add a basic product-configuration unit test.
+## Implemented modules
+- `src/App.jsx`: application shell and status/UI boundary.
+- `src/game/createGameScene.js`: scene lifecycle and renderer orchestration.
+- `src/core/gameConfig.js`: declarative product configuration.
+- `vite.config.js`: Vite and Vitest configuration.
 
 ## Acceptance criteria
-- Install, lint, formatting, tests, and production build pass.
-- Scene canvas mounts and disposes cleanly.
-- Resizing updates camera aspect and renderer dimensions.
-- No gameplay systems are added prematurely.
+- React application mounts with no console/page errors.
+- Three.js renderer is created once per mounted app and disposed on unmount.
+- ResizeObserver updates renderer size and camera projection.
+- Device pixel ratio is capped.
+- Lint, formatting, unit tests, browser smoke tests, and production build pass.
+- No portal challenge gameplay is added at this stage.
 
 ## Verification
-Run npm install, npm run lint, npm run format:check, npm test, and npm run build; then inspect the running app in Safari and Chromium.
+`npm ci --legacy-peer-deps`, `npm run lint`, `npm run format:check`, `npm test`, `npm run test:e2e`, and `npm run build`.

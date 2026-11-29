@@ -7,9 +7,10 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "lint": "eslint src vite.config.js eslint.config.js",
-    "format:check": "prettier --check package.json index.html vite.config.js eslint.config.js .prettierrc.json src",
-    "test": "vitest run"
+    "lint": "eslint src vite.config.js eslint.config.js playwright.config.js tests",
+    "format:check": "prettier --check package.json index.html vite.config.js eslint.config.js playwright.config.js .prettierrc.json src tests",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "react": "^19.2.0",
@@ -23,6 +24,7 @@
     "prettier": "^3.6.2",
     "vite": "^7.2.2",
     "vitest": "^4.0.8",
-    "@vitejs/plugin-react": "^5.1.1"
+    "@vitejs/plugin-react": "^5.1.1",
+    "@playwright/test": "^1.56.1"
   }
 }

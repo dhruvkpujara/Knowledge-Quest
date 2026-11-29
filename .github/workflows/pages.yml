@@ -27,11 +27,17 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: package.json
+          cache-dependency-path: package-lock.json
       - name: Install dependencies
-        run: npm install --legacy-peer-deps --no-audit --no-fund
-      - name: Verify before deployment
+        run: npm ci --legacy-peer-deps --no-audit --no-fund
+      - name: Dependency audit
+        run: npm audit --audit-level=high
+      - name: Verify quality
         run: npm run lint && npm run format:check && npm test
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser smoke tests
+        run: npm run test:e2e
       - name: Build staging site
         run: npm run build
         env:
@@ -59,11 +65,15 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: package.json
+          cache-dependency-path: package-lock.json
       - name: Install dependencies
-        run: npm install --legacy-peer-deps --no-audit --no-fund
-      - name: Verify before deployment
+        run: npm ci --legacy-peer-deps --no-audit --no-fund
+      - name: Verify quality
         run: npm run lint && npm run format:check && npm test
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser smoke tests
+        run: npm run test:e2e
       - name: Build production site
         run: npm run build
         env:

@@ -5,14 +5,14 @@ Each task has a GitHub Issue and a detailed implementation document. Do not star
 | Order | Task | GitHub Issue | Implementation detail | Status |
 |---|---|---|---|---|
 | 1 | Engineering docs, skills, and workflow | [#1](https://github.com/dhruvkpujara/Knowledge-Quest/issues/1) | [M1-01](tasks/m1-01-engineering-foundation.md) | In progress |
-| 2 | React/Vite/Three.js app bootstrap | [#2](https://github.com/dhruvkpujara/Knowledge-Quest/issues/2) | [M1-02](tasks/m1-02-app-bootstrap.md) | Ready |
-| 3 | 3D scene, camera, and lighting | [#3](https://github.com/dhruvkpujara/Knowledge-Quest/issues/3) | [M1-03](tasks/m1-03-renderer-scene.md) | Blocked by #2 |
-| 4 | Floating-island greybox | [#4](https://github.com/dhruvkpujara/Knowledge-Quest/issues/4) | [M1-04](tasks/m1-04-island-greybox.md) | Blocked by #3 |
-| 5 | Third-person movement and camera | [#5](https://github.com/dhruvkpujara/Knowledge-Quest/issues/5) | [M1-05](tasks/m1-05-player-controls.md) | Blocked by #4 |
-| 6 | Browser smoke tests and accessibility | [#6](https://github.com/dhruvkpujara/Knowledge-Quest/issues/6) | [M1-06](tasks/m1-06-browser-quality.md) | Ready after #2 |
+| 2 | React/Vite/Three.js app bootstrap | [#2](https://github.com/dhruvkpujara/Knowledge-Quest/issues/2) | [M1-02](tasks/m1-02-app-bootstrap.md) | In review — PR #11 |
+| 3 | 3D scene, camera, and lighting | [#3](https://github.com/dhruvkpujara/Knowledge-Quest/issues/3) | [M1-03](tasks/m1-03-renderer-scene.md) | In review — PR #11 |
+| 4 | Floating-island greybox | [#4](https://github.com/dhruvkpujara/Knowledge-Quest/issues/4) | [M1-04](tasks/m1-04-island-greybox.md) | In review — PR #11 |
+| 5 | Third-person movement and camera | [#5](https://github.com/dhruvkpujara/Knowledge-Quest/issues/5) | [M1-05](tasks/m1-05-player-controls.md) | In review — PR #11 |
+| 6 | Browser smoke tests and accessibility | [#6](https://github.com/dhruvkpujara/Knowledge-Quest/issues/6) | [M1-06](tasks/m1-06-browser-quality.md) | In review — PR #11 |
 | 7 | GitHub Pages staging/production flow | [#7](https://github.com/dhruvkpujara/Knowledge-Quest/issues/7) | [M1-07](tasks/m1-07-pages-deployment.md) | In progress |
 | 8 | GitHub Projects board setup | [#9](https://github.com/dhruvkpujara/Knowledge-Quest/issues/9) | [M1-08](tasks/m1-08-project-board-setup.md) | Owner action |
-| 9 | Deterministic npm lockfile and installs | [#10](https://github.com/dhruvkpujara/Knowledge-Quest/issues/10) | [M1-09](tasks/m1-09-dependency-lockfile.md) | Ready |
+| 9 | Deterministic npm lockfile and installs | [#10](https://github.com/dhruvkpujara/Knowledge-Quest/issues/10) | [M1-09](tasks/m1-09-dependency-lockfile.md) | In review — PR #11 |
 
 ## Later product phases
 - Four main portal entry points and grade/difficulty selection.
