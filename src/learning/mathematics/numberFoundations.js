@@ -115,13 +115,21 @@ const tierIndex = (tier) => DIFFICULTY_TIERS.findIndex((item) => item.id === tie
 export function getNextDifficulty({ currentTier = "grade-6", correctStreak = 0, isCorrect }) {
   const current = Math.max(0, tierIndex(currentTier));
   if (!isCorrect) return DIFFICULTY_TIERS[Math.max(0, current - 1)].id;
-  if (correctStreak >= 1) return DIFFICULTY_TIERS[Math.min(DIFFICULTY_TIERS.length - 1, current + 1)].id;
+  if (correctStreak >= 1) {
+    return DIFFICULTY_TIERS[Math.min(DIFFICULTY_TIERS.length - 1, current + 1)].id;
+  }
   return DIFFICULTY_TIERS[current].id;
 }
 
-export function selectNextQuestion({ questions = NUMBER_FOUNDATIONS_QUESTIONS, tier = "grade-6", answeredIds = [] }) {
+export function selectNextQuestion({
+  questions = NUMBER_FOUNDATIONS_QUESTIONS,
+  tier = "grade-6",
+  answeredIds = []
+}) {
   const answered = new Set(answeredIds);
-  const matching = questions.find((question) => question.tier === tier && !answered.has(question.id));
+  const matching = questions.find(
+    (question) => question.tier === tier && !answered.has(question.id)
+  );
   if (matching) return matching;
   return questions.find((question) => !answered.has(question.id)) ?? null;
 }
