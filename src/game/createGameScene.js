@@ -46,6 +46,8 @@ export function createGameScene(container, callbacks = {}) {
   container.appendChild(renderer.domElement);
   renderer.domElement.setAttribute("aria-label", "Interactive Knowledge Quest 3D world");
   renderer.domElement.setAttribute("data-testid", "knowledge-quest-canvas");
+  renderer.domElement.tabIndex = 0;
+  renderer.domElement.focus({ preventScroll: true });
 
   scene.add(new THREE.HemisphereLight(0xe6f4ff, 0x526b58, 1.9));
   const sunlight = new THREE.DirectionalLight(0xffe7c4, 2.6);
@@ -130,6 +132,7 @@ export function createGameScene(container, callbacks = {}) {
     }
   };
   const onPointerDown = (event) => {
+    renderer.domElement.focus({ preventScroll: true });
     if (pointerLocked) return;
     dragging = true;
     lastPointer = { x: event.clientX, y: event.clientY };
