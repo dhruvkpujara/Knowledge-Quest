@@ -32,15 +32,15 @@
 .math-eyebrow {
   margin: 0;
   color: #82d8d3;
-  font-size: .68rem;
+  font-size: 0.68rem;
   font-weight: 900;
-  letter-spacing: .14em;
+  letter-spacing: 0.14em;
 }
 
 .math-challenge-header h2 {
   margin: 8px 0 4px;
   font-size: clamp(1.6rem, 4vw, 2.3rem);
-  letter-spacing: -.045em;
+  letter-spacing: -0.045em;
 }
 
 .math-subtitle {
@@ -73,7 +73,7 @@
   border-radius: 12px;
   background: #ffffff08;
   color: #b8cbdc;
-  font-size: .78rem;
+  font-size: 0.78rem;
 }
 
 .math-stats strong {
@@ -112,9 +112,9 @@
   flex-wrap: wrap;
   gap: 8px;
   color: #8fd8d3;
-  font-size: .65rem;
+  font-size: 0.65rem;
   font-weight: 900;
-  letter-spacing: .09em;
+  letter-spacing: 0.09em;
 }
 
 .math-question-meta span:last-child {
@@ -152,7 +152,7 @@
 
 .math-answer-grid button:disabled {
   cursor: default;
-  opacity: .8;
+  opacity: 0.8;
 }
 
 .math-number-line-wrap {
@@ -161,7 +161,7 @@
 
 .math-number-line-wrap p {
   color: #bdd0df;
-  font-size: .84rem;
+  font-size: 0.84rem;
 }
 
 .math-number-line {
@@ -182,7 +182,7 @@
   border: 0;
   background: transparent;
   color: #d5e4f1;
-  font-size: clamp(.58rem, 1.8vw, .78rem);
+  font-size: clamp(0.58rem, 1.8vw, 0.78rem);
   cursor: pointer;
 }
 
@@ -216,7 +216,7 @@
   border: 1px solid #ffffff20;
   border-radius: 12px;
   color: #e9f4ff;
-  font-size: .88rem;
+  font-size: 0.88rem;
   line-height: 1.55;
 }
 
@@ -244,7 +244,7 @@
 
 .math-primary:disabled {
   cursor: not-allowed;
-  opacity: .45;
+  opacity: 0.45;
 }
 
 .math-complete {
@@ -288,7 +288,7 @@
   gap: 12px;
   margin-top: 18px;
   color: #9eb5c9;
-  font-size: .72rem;
+  font-size: 0.72rem;
 }
 
 .math-challenge-footer button {
