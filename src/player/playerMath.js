@@ -2,7 +2,7 @@ export const PLAYER_TUNING = Object.freeze({
   speed: 5.2,
   islandRadius: 12.35,
   collisionRadius: 0.42,
-  portalInteractionRadius: 4
+  portalInteractionRadius: 5
 });
 
 export function getMovementVector(forwardInput, rightInput, cameraYaw) {
