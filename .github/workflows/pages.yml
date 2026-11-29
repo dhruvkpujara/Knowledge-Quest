@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: pages-\${{ github.ref }}
+  group: pages-deploy
   cancel-in-progress: false
 
 jobs:
@@ -39,7 +39,7 @@ jobs:
       - name: Publish staging preview
         uses: peaceiris/actions-gh-pages@v4
         with:
-          github_token: \${{ secrets.GITHUB_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
           publish_dir: ./dist
           destination_dir: staging
@@ -61,7 +61,7 @@ jobs:
           cache: npm
           cache-dependency-path: package.json
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm install --legacy-peer-deps --no-audit --no-fund
       - name: Verify before deployment
         run: npm run lint && npm run format:check && npm test
       - name: Build production site
@@ -71,7 +71,7 @@ jobs:
       - name: Publish production site
         uses: peaceiris/actions-gh-pages@v4
         with:
-          github_token: \${{ secrets.GITHUB_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
           publish_dir: ./dist
           destination_dir: .
