@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: quality-\${{ github.workflow }}-\${{ github.ref }}
+  group: quality-gates
   cancel-in-progress: true
 
 jobs:
