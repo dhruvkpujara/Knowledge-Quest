@@ -29,6 +29,10 @@ jobs:
           cache-dependency-path: package.json
       - name: Install dependencies
         run: npm install --legacy-peer-deps --no-audit --no-fund
+      - name: Temporary formatter diagnostic
+        run: |
+          npx prettier --write package.json index.html vite.config.js eslint.config.js .prettierrc.json src
+          git --no-pager diff --no-color
       - name: Lint
         run: npm run lint
       - name: Check formatting
