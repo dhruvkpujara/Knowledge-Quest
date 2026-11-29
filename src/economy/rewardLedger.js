@@ -34,10 +34,7 @@ export function getCoinBalance(ledger) {
   return normalizeLedger(ledger).transactions.reduce((total, entry) => total + entry.amount, 0);
 }
 
-export function grantChallengeReward(
-  ledger,
-  { challengeId, amount = NUMBER_FOUNDATIONS_REWARD }
-) {
+export function grantChallengeReward(ledger, { challengeId, amount = NUMBER_FOUNDATIONS_REWARD }) {
   if (typeof challengeId !== "string" || !challengeId.trim()) {
     throw new TypeError("A stable challenge ID is required for a reward.");
   }
