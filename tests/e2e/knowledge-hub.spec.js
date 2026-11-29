@@ -31,7 +31,7 @@ test("player can approach a portal and enter it with E", async ({ page }) => {
   await page.goto("/");
   await page.keyboard.down("w");
   await page.keyboard.down("d");
-  await page.waitForTimeout(1600);
+  await page.waitForTimeout(2000);
   await page.keyboard.up("w");
   await page.keyboard.up("d");
 
