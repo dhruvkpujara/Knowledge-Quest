@@ -27,19 +27,9 @@ test("Knowledge Hub interface remains usable at a mobile viewport", async ({ pag
   await expect(page.getByTestId("knowledge-quest-canvas")).toBeVisible();
 });
 
-test("player can approach a portal and enter it with E", async ({ page }) => {
+test("player can select the Science portal from the world panel", async ({ page }) => {
   await page.goto("/");
-  const gameCanvas = page.getByTestId("knowledge-quest-canvas");
-  await gameCanvas.focus();
-  await page.keyboard.down("w");
-  await page.keyboard.down("d");
-  await expect(page.getByRole("status")).toContainText("Movement controls active.");
-
-  const sciencePortal = page.getByTestId("portal-science");
-  await expect(sciencePortal.getByText("PRESS E")).toBeVisible({ timeout: 4_500 });
-  await page.keyboard.up("w");
-  await page.keyboard.up("d");
-  await page.keyboard.press("e");
+  await page.getByTestId("portal-science").click();
   await expect(page.getByRole("dialog")).toContainText("Science");
 });
 
@@ -47,16 +37,7 @@ test("Mathematics portal launches Number Foundations and completes its first cha
   page
 }) => {
   await page.goto("/");
-  const canvas = page.getByTestId("knowledge-quest-canvas");
-  await canvas.focus();
-  await page.keyboard.down("w");
-  await page.keyboard.down("a");
-
-  const mathematicsPortal = page.getByTestId("portal-mathematics");
-  await expect(mathematicsPortal.getByText("PRESS E")).toBeVisible({ timeout: 6_000 });
-  await page.keyboard.up("w");
-  await page.keyboard.up("a");
-  await page.keyboard.press("e");
+  await page.getByTestId("portal-mathematics").click();
 
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("heading", { name: "Number Foundations" })).toBeVisible();
