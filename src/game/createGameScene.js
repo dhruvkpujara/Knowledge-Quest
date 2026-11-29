@@ -70,6 +70,7 @@ export function createGameScene(container, callbacks = {}) {
   scene.add(player);
 
   const keys = new Set();
+  const handledKeyboardEvents = new WeakSet();
   let cameraYaw = 0;
   let cameraPitch = 0.22;
   let pointerLocked = false;
@@ -90,6 +91,8 @@ export function createGameScene(container, callbacks = {}) {
 
   const clearKeys = () => keys.clear();
   const onKeyDown = (event) => {
+    if (handledKeyboardEvents.has(event)) return;
+    handledKeyboardEvents.add(event);
     if (isTypingTarget(event.target)) return;
     const key = event.key.toLowerCase();
     if (
@@ -105,7 +108,11 @@ export function createGameScene(container, callbacks = {}) {
       if (nearest) callbacks.onPortalEnter?.(nearest.portal);
     }
   };
-  const onKeyUp = (event) => keys.delete(event.key.toLowerCase());
+  const onKeyUp = (event) => {
+    if (handledKeyboardEvents.has(event)) return;
+    handledKeyboardEvents.add(event);
+    keys.delete(event.key.toLowerCase());
+  };
   const onBlur = () => {
     clearKeys();
     dragging = false;
@@ -165,6 +172,8 @@ export function createGameScene(container, callbacks = {}) {
   renderer.domElement.addEventListener("pointerup", onPointerUp);
   renderer.domElement.addEventListener("pointercancel", onPointerUp);
   renderer.domElement.addEventListener("pointermove", onPointerMove);
+  renderer.domElement.addEventListener("keydown", onKeyDown);
+  renderer.domElement.addEventListener("keyup", onKeyUp);
   document.addEventListener("mousemove", onMouseMove);
   document.addEventListener("pointerlockchange", onPointerLockChange);
   window.addEventListener("keydown", onKeyDown);
@@ -263,6 +272,8 @@ export function createGameScene(container, callbacks = {}) {
       renderer.domElement.removeEventListener("pointerup", onPointerUp);
       renderer.domElement.removeEventListener("pointercancel", onPointerUp);
       renderer.domElement.removeEventListener("pointermove", onPointerMove);
+      renderer.domElement.removeEventListener("keydown", onKeyDown);
+      renderer.domElement.removeEventListener("keyup", onKeyUp);
       document.removeEventListener("mousemove", onMouseMove);
       document.removeEventListener("pointerlockchange", onPointerLockChange);
       if (document.pointerLockElement === renderer.domElement) document.exitPointerLock?.();
