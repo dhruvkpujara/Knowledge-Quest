@@ -12,11 +12,11 @@ Each task has a GitHub Issue and a detailed implementation document. Do not star
 | 6 | Browser smoke tests and accessibility | [#6](https://github.com/dhruvkpujara/Knowledge-Quest/issues/6) | [M1-06](tasks/m1-06-browser-quality.md) | In review — PR #11 |
 | 7 | GitHub Pages staging/production flow | [#7](https://github.com/dhruvkpujara/Knowledge-Quest/issues/7) | [M1-07](tasks/m1-07-pages-deployment.md) | In progress |
 | 8 | GitHub Projects board setup | [#9](https://github.com/dhruvkpujara/Knowledge-Quest/issues/9) | [M1-08](tasks/m1-08-project-board-setup.md) | Owner action |
-| 9 | Deterministic npm lockfile and installs | [#10](https://github.com/dhruvkpujara/Knowledge-Quest/issues/10) | [M1-09](tasks/m1-09-dependency-lockfile.md) | In review — PR #11 |
+| 9 | Deterministic npm lockfile and installs | [#10](https://github.com/dhruvkpujara/Knowledge-Quest/issues/10) | [M1-09](tasks/m1-09-dependency-lockfile.md) | In review — PR #11 |\n| 10 | Mathematics Level 1 — Challenge 1: Number Foundations | [#12](https://github.com/dhruvkpujara/Knowledge-Quest/issues/12) | [Math L1 C1](tasks/math-level-1-challenge-1.md) | In progress — PR pending |
 
 ## Later product phases
 - Four main portal entry points and grade/difficulty selection.
-- Mathematics Level 1 vertical slice.
+- Mathematics Level 1 vertical slice — Challenge 1 in progress.
 - Science Level 1 vertical slice.
 - Logical Reasoning Level 1 vertical slice.
 - Coding Level 1 vertical slice.
@@ -28,4 +28,4 @@ Each task has a GitHub Issue and a detailed implementation document. Do not star
 - World completion certificates and Grand Champion certificate.
 - All 40 levels, performance optimisation, and final QA.
 
-Create an Issue and detail document for each of these before implementation begins.
+Create an Issue and detail document for each remaining product task before implementation begins.
