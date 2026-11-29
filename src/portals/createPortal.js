@@ -9,10 +9,8 @@ function makeLabelTexture(label, color) {
   context.fillStyle = "rgba(9, 20, 37, 0.82)";
   context.strokeStyle = color;
   context.lineWidth = 5;
-  context.beginPath();
-  context.roundRect(8, 8, 496, 112, 24);
-  context.fill();
-  context.stroke();
+  context.fillRect(8, 8, 496, 112);
+  context.strokeRect(8, 8, 496, 112);
   context.fillStyle = "#f4f8ff";
   context.font = "700 38px Inter, Arial, sans-serif";
   context.textAlign = "center";
