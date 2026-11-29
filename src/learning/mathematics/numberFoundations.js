@@ -21,6 +21,7 @@ export const NUMBER_FOUNDATIONS_QUESTIONS = Object.freeze([
     id: "nf-g6-line-01",
     tier: "grade-6",
     topic: "Number line",
+    interaction: "number-line",
     prompt: "Which number is 4 steps to the left of 1?",
     options: ["5", "−3", "−4", "3"],
     answer: "−3",
