@@ -95,7 +95,7 @@ export function createKnowledgeHub() {
     new THREE.CylinderGeometry(2.45, 2.7, 0.26, 32),
     new THREE.MeshStandardMaterial({ color: 0x91a9ad, metalness: 0.18, roughness: 0.56 })
   );
-  centralPlaza.position.y = 0.99;
+  centralPlaza.position.y = 0.8;
   centralPlaza.receiveShadow = true;
   centralPlaza.castShadow = true;
   group.add(centralPlaza);
