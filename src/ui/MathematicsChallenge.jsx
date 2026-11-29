@@ -26,7 +26,9 @@ const SESSION_QUESTION_COUNT = 5;
 function readSave() {
   try {
     const parsed = JSON.parse(window.localStorage.getItem(SAVE_KEY) ?? "null");
-    if (!parsed || parsed.version !== 1) return { progress: createEmptyProgress(), ledger: createEmptyLedger() };
+    if (!parsed || parsed.version !== 1) {
+      return { progress: createEmptyProgress(), ledger: createEmptyLedger() };
+    }
     return {
       progress: normalizeProgress(parsed.progress),
       ledger: normalizeLedger(parsed.ledger)
@@ -52,11 +54,15 @@ export default function MathematicsChallenge({ onClose }) {
     saved.progress.completedChallengeIds.includes(NUMBER_FOUNDATIONS_ID)
   );
 
-  const question = useMemo(() => selectNextQuestion({
-    tier: difficulty,
-    answeredIds,
-    questions: NUMBER_FOUNDATIONS_QUESTIONS
-  }), [difficulty, answeredIds]);
+  const question = useMemo(
+    () =>
+      selectNextQuestion({
+        tier: difficulty,
+        answeredIds,
+        questions: NUMBER_FOUNDATIONS_QUESTIONS
+      }),
+    [difficulty, answeredIds]
+  );
 
   const balance = getCoinBalance(saved.ledger);
   const tierLabel = DIFFICULTY_TIERS.find((tier) => tier.id === difficulty)?.label ?? "Grade 6";
@@ -66,20 +72,26 @@ export default function MathematicsChallenge({ onClose }) {
     try {
       window.localStorage.setItem(SAVE_KEY, JSON.stringify({ version: 1, ...next }));
     } catch {
-      setFeedback({ kind: "warning", message: "Progress is active for this session, but this browser could not save it." });
+      setFeedback({
+        kind: "warning",
+        message: "Progress is active for this session, but this browser could not save it."
+      });
     }
   };
 
   const finishChallenge = () => {
     const completion = recordChallengeCompletion(saved.progress, NUMBER_FOUNDATIONS_ID);
-    const reward = grantChallengeReward(saved.ledger, { challengeId: NUMBER_FOUNDATIONS_ID });
+    const reward = grantChallengeReward(saved.ledger, {
+      challengeId: NUMBER_FOUNDATIONS_ID
+    });
     persist({ progress: completion.progress, ledger: reward.ledger });
     setComplete(true);
     setFeedback({
       kind: "success",
-      message: completion.added && reward.granted
-        ? "Challenge complete! You earned 10 Knowledge Coins."
-        : "Challenge already completed. Your reward was safely preserved."
+      message:
+        completion.added && reward.granted
+          ? "Challenge complete! You earned 10 Knowledge Coins."
+          : "Challenge already completed. Your reward was safely preserved."
     });
   };
 
@@ -88,8 +100,17 @@ export default function MathematicsChallenge({ onClose }) {
     const correct = validateAnswer(question, selectedAnswer);
     if (!correct) {
       setCorrectStreak(0);
-      setDifficulty((current) => getNextDifficulty({ currentTier: current, correctStreak: 0, isCorrect: false }));
-      setFeedback({ kind: "incorrect", message: `Not quite. ${question.hint} ${question.explanation}` });
+      setDifficulty((current) =>
+        getNextDifficulty({
+          currentTier: current,
+          correctStreak: 0,
+          isCorrect: false
+        })
+      );
+      setFeedback({
+        kind: "incorrect",
+        message: `Not quite. ${question.hint} ${question.explanation}`
+      });
       return;
     }
 
@@ -97,11 +118,13 @@ export default function MathematicsChallenge({ onClose }) {
     setCorrectCount(nextCount);
     setCorrectStreak((streak) => streak + 1);
     setAnsweredIds((ids) => [...ids, question.id]);
-    setDifficulty((current) => getNextDifficulty({
-      currentTier: current,
-      correctStreak,
-      isCorrect: true
-    }));
+    setDifficulty((current) =>
+      getNextDifficulty({
+        currentTier: current,
+        correctStreak,
+        isCorrect: true
+      })
+    );
     setFeedback({ kind: "success", message: `Correct! ${question.explanation}` });
     if (nextCount >= SESSION_QUESTION_COUNT) finishChallenge();
   };
@@ -127,34 +150,66 @@ export default function MathematicsChallenge({ onClose }) {
 
   return (
     <div className="math-challenge-backdrop">
-      <section className="math-challenge" role="dialog" aria-modal="true" aria-labelledby="math-challenge-title">
+      <section
+        className="math-challenge"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="math-challenge-title"
+      >
         <header className="math-challenge-header">
           <div>
             <p className="math-eyebrow">THE NUMBER KINGDOM · CHALLENGE 1</p>
             <h2 id="math-challenge-title">Number Foundations</h2>
             <p className="math-subtitle">Integers, number lines and operations</p>
           </div>
-          <button className="math-close" type="button" onClick={onClose} aria-label="Close challenge">×</button>
+          <button
+            className="math-close"
+            type="button"
+            onClick={onClose}
+            aria-label="Close challenge"
+          >
+            ×
+          </button>
         </header>
 
         <div className="math-stats" aria-label="Challenge progress">
-          <span><strong>{complete ? 5 : correctCount}</strong> / 5 correct</span>
-          <span><strong>{tierLabel}</strong> adaptive track</span>
-          <span><strong>{balance}</strong> KC</span>
+          <span>
+            <strong>{complete ? 5 : correctCount}</strong> / 5 correct
+          </span>
+          <span>
+            <strong>{tierLabel}</strong> adaptive track
+          </span>
+          <span>
+            <strong>{balance}</strong> KC
+          </span>
         </div>
 
         {complete ? (
           <div className="math-complete" data-testid="math-challenge-complete">
-            <div className="math-trophy" aria-hidden="true">✦</div>
+            <div className="math-trophy" aria-hidden="true">
+              ✦
+            </div>
             <h3>Number Foundations cleared!</h3>
-            <p>You completed the first Mathematics challenge. Four more successful challenges are still needed before the Level 1 exit portal can open.</p>
+            <p>
+              You completed the first Mathematics challenge. Four more successful challenges are
+              still needed before the Level 1 exit portal can open.
+            </p>
             <p className="math-reward">Knowledge Coins balance: {balance} KC</p>
-            <button type="button" className="math-primary" onClick={onClose}>Return to the Mathematics portal</button>
+            <button type="button" className="math-primary" onClick={onClose}>
+              Return to the Mathematics portal
+            </button>
           </div>
         ) : (
           <>
-            <div className="math-progress-track" aria-label={`${correctCount} of 5 correct answers`}>
-              <span style={{ width: `${(correctCount / SESSION_QUESTION_COUNT) * 100}%` }} />
+            <div
+              className="math-progress-track"
+              aria-label={`${correctCount} of 5 correct answers`}
+            >
+              <span
+                style={{
+                  width: `${(correctCount / SESSION_QUESTION_COUNT) * 100}%`
+                }}
+              />
             </div>
             <div className="math-question-card">
               <div className="math-question-meta">
@@ -166,7 +221,11 @@ export default function MathematicsChallenge({ onClose }) {
               {question?.interaction === "number-line" ? (
                 <div className="math-number-line-wrap">
                   <p>Choose the point on the number line.</p>
-                  <div className="math-number-line" role="group" aria-label="Number line from minus six to six">
+                  <div
+                    className="math-number-line"
+                    role="group"
+                    aria-label="Number line from minus six to six"
+                  >
                     {Array.from({ length: 13 }, (_, index) => index - 6).map((value) => {
                       const label = formatInteger(value);
                       return (
@@ -203,13 +262,22 @@ export default function MathematicsChallenge({ onClose }) {
               )}
 
               {feedback && (
-                <div className={`math-feedback math-feedback-${feedback.kind}`} role="status" data-testid="math-feedback">
+                <div
+                  className={`math-feedback math-feedback-${feedback.kind}`}
+                  role="status"
+                  data-testid="math-feedback"
+                >
                   {feedback.message}
                 </div>
               )}
 
               {!feedback ? (
-                <button className="math-primary" type="button" onClick={submitAnswer} disabled={!selectedAnswer}>
+                <button
+                  className="math-primary"
+                  type="button"
+                  onClick={submitAnswer}
+                  disabled={!selectedAnswer}
+                >
                   Check answer
                 </button>
               ) : (
@@ -223,7 +291,11 @@ export default function MathematicsChallenge({ onClose }) {
 
         <footer className="math-challenge-footer">
           <span>Five correct responses clear this challenge.</span>
-          {!complete && <button type="button" onClick={resetPractice}>Restart practice</button>}
+          {!complete && (
+            <button type="button" onClick={resetPractice}>
+              Restart practice
+            </button>
+          )}
         </footer>
       </section>
     </div>
