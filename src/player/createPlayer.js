@@ -56,6 +56,29 @@ export function createPlayer() {
   backpack.castShadow = true;
   player.add(backpack);
 
+  const legGeometry = new THREE.CapsuleGeometry(0.13, 0.42, 4, 8);
+  const footGeometry = new THREE.BoxGeometry(0.25, 0.14, 0.42);
+  for (const side of [-1, 1]) {
+    const leg = new THREE.Mesh(legGeometry, darkMaterial);
+    leg.position.set(side * 0.17, 0.35, 0.02);
+    leg.castShadow = true;
+    player.add(leg);
+
+    const foot = new THREE.Mesh(footGeometry, darkMaterial);
+    foot.position.set(side * 0.17, 0.1, -0.06);
+    foot.castShadow = true;
+    player.add(foot);
+  }
+
+  const armGeometry = new THREE.CapsuleGeometry(0.105, 0.52, 4, 8);
+  for (const side of [-1, 1]) {
+    const arm = new THREE.Mesh(armGeometry, suitMaterial);
+    arm.position.set(side * 0.43, 1.08, 0.01);
+    arm.rotation.z = side * -0.12;
+    arm.castShadow = true;
+    player.add(arm);
+  }
+
   const shoulder = new THREE.Mesh(
     new THREE.SphereGeometry(0.12, 10, 8),
     accentMaterial
