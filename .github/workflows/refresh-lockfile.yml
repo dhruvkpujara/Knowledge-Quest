@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: refresh-lockfile-feature-branch
+  cancel-in-progress: false
+
 jobs:
   lockfile:
     runs-on: ubuntu-latest
