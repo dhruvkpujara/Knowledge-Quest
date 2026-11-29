@@ -213,7 +213,9 @@ export default function MathematicsChallenge({ onClose }) {
             </div>
             <div className="math-question-card">
               <div className="math-question-meta">
-                <span>QUESTION {correctCount + 1} OF {SESSION_QUESTION_COUNT}</span>
+                <span>
+                  QUESTION {correctCount + 1} OF {SESSION_QUESTION_COUNT}
+                </span>
                 <span>{question?.topic}</span>
               </div>
               <h3>{question?.prompt}</h3>
