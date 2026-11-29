@@ -9,10 +9,12 @@ import {
 } from "../learning/mathematics/numberFoundations.js";
 import {
   createEmptyProgress,
+  normalizeProgress,
   recordChallengeCompletion
 } from "../progression/challengeProgress.js";
 import {
   createEmptyLedger,
+  normalizeLedger,
   grantChallengeReward,
   getCoinBalance
 } from "../economy/rewardLedger.js";
@@ -26,8 +28,8 @@ function readSave() {
     const parsed = JSON.parse(window.localStorage.getItem(SAVE_KEY) ?? "null");
     if (!parsed || parsed.version !== 1) return { progress: createEmptyProgress(), ledger: createEmptyLedger() };
     return {
-      progress: parsed.progress ?? createEmptyProgress(),
-      ledger: parsed.ledger ?? createEmptyLedger()
+      progress: normalizeProgress(parsed.progress),
+      ledger: normalizeLedger(parsed.ledger)
     };
   } catch {
     return { progress: createEmptyProgress(), ledger: createEmptyLedger() };
