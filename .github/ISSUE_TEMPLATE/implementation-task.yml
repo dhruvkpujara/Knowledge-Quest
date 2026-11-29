@@ -1,0 +1,37 @@
+name: Implementation task
+description: A small, verifiable Knowledge Quest development task.
+title: "[Task] "
+body:
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: What single outcome should this task deliver?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and implementation notes
+      description: List the modules/files expected to change and relevant design decisions.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Write observable, testable outcomes.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification plan
+      description: Commands, automated tests, and browser/device checks.
+    validations:
+      required: true
+  - type: input
+    id: detail_doc
+    attributes:
+      label: Task detail document
+      description: Path under docs/tasks/.
