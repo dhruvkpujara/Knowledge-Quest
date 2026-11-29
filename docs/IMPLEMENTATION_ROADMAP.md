@@ -11,6 +11,7 @@ Each task has a GitHub Issue and a detailed implementation document. Do not star
 | 5 | Third-person movement and camera | [#5](https://github.com/dhruvkpujara/Knowledge-Quest/issues/5) | [M1-05](tasks/m1-05-player-controls.md) | Blocked by #4 |
 | 6 | Browser smoke tests and accessibility | [#6](https://github.com/dhruvkpujara/Knowledge-Quest/issues/6) | [M1-06](tasks/m1-06-browser-quality.md) | Ready after #2 |
 | 7 | GitHub Pages staging/production flow | [#7](https://github.com/dhruvkpujara/Knowledge-Quest/issues/7) | [M1-07](tasks/m1-07-pages-deployment.md) | In progress |
+| 8 | GitHub Projects board setup | [#9](https://github.com/dhruvkpujara/Knowledge-Quest/issues/9) | [M1-08](tasks/m1-08-project-board-setup.md) | Owner action |
 
 ## Later product phases
 - Four main portal entry points and grade/difficulty selection.
