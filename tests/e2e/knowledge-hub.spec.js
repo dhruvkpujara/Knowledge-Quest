@@ -26,3 +26,17 @@ test("Knowledge Hub interface remains usable at a mobile viewport", async ({ pag
   await expect(page.getByTestId("portal-coding")).toBeVisible();
   await expect(page.getByTestId("knowledge-quest-canvas")).toBeVisible();
 });
+
+test("player can approach a portal and enter it with E", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.down("w");
+  await page.keyboard.down("d");
+  await page.waitForTimeout(1600);
+  await page.keyboard.up("w");
+  await page.keyboard.up("d");
+
+  const sciencePortal = page.getByTestId("portal-science");
+  await expect(sciencePortal.getByText("PRESS E")).toBeVisible({ timeout: 5_000 });
+  await page.keyboard.press("e");
+  await expect(page.getByRole("dialog")).toContainText("Science");
+});
