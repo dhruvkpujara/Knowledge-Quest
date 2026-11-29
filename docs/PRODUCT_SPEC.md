@@ -28,8 +28,8 @@ Difficulty selection: Beginner, Intermediate, Advanced. The player arranges visu
 - Currency: Knowledge Coins (KC).
 - Award coins for first-time level completion and defined performance/milestone bonuses.
 - Completing all ten levels in one world awards the largest world-completion bonus.
-- Spins and clothing are bought only with earned in-game coins; no real-money gambling or purchases are part of this design.
-- Publish spin odds before a spin; prevent duplicate rewards from wasting a purchase; keep rewards cosmetic and age-appropriate.
+- Players may spend earned in-game coins on a deterministic reward-wheel animation. The exact cosmetic reward and price are shown before confirmation; the animation is a reveal only, not a random chance mechanic.
+- No real-money purchases, loot boxes, chance-based paid rewards, or gambling-like mechanics. Prevent duplicate rewards from wasting a purchase and keep all rewards cosmetic and age-appropriate.
 - Each world grants one exclusive full outfit on first completion: Math Master, Science Explorer, Logic Champion, and Code Master.
 - The wardrobe supports preview, equip/unequip, and saved loadout.
 
