@@ -145,7 +145,8 @@
   cursor: pointer;
 }
 
-.math-answer-grid button:hover, .math-answer-grid button.is-selected {
+.math-answer-grid button:hover,
+.math-answer-grid button.is-selected {
   border-color: #78d9d2;
   background: #4abeb52b;
 }
@@ -225,7 +226,8 @@
   background: #2a9d7220;
 }
 
-.math-feedback-incorrect, .math-feedback-warning {
+.math-feedback-incorrect,
+.math-feedback-warning {
   border-color: #f1c36a77;
   background: #a8752020;
 }
