@@ -48,7 +48,7 @@ export function createPortal(portalData) {
   });
 
   const base = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.58, 0.28, 32), stoneMaterial);
-  base.position.y = -0.72;
+  base.position.y = 0;
   base.receiveShadow = true;
   base.castShadow = true;
   group.add(base);
