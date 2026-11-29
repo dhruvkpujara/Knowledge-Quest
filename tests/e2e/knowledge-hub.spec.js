@@ -44,12 +44,16 @@ test("player can approach a portal and enter it with E", async ({ page }) => {
 });
 
 
-test("Mathematics portal launches Number Foundations and completes its first challenge once", async ({ page }) => {
+
+test("Mathematics portal launches Number Foundations and completes its first challenge once", async ({
+  page
+}) => {
   await page.goto("/");
   const canvas = page.getByTestId("knowledge-quest-canvas");
   await canvas.focus();
   await page.keyboard.down("w");
   await page.keyboard.down("a");
+
   const mathematicsPortal = page.getByTestId("portal-mathematics");
   await expect(mathematicsPortal.getByText("PRESS E")).toBeVisible({ timeout: 6_000 });
   await page.keyboard.up("w");
@@ -76,6 +80,10 @@ test("Mathematics portal launches Number Foundations and completes its first cha
 
   await dialog.getByRole("button", { name: "−7", exact: true }).click();
   await dialog.getByRole("button", { name: "Check answer" }).click();
-  await expect(dialog.getByTestId("math-challenge-complete")).toContainText("earned 10 Knowledge Coins");
-  await expect(dialog.getByTestId("math-challenge-complete")).toContainText("Four more successful challenges");
+  await expect(dialog.getByTestId("math-challenge-complete")).toContainText(
+    "earned 10 Knowledge Coins"
+  );
+  await expect(dialog.getByTestId("math-challenge-complete")).toContainText(
+    "Four more successful challenges"
+  );
 });
