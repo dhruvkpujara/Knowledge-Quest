@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createGameScene } from "./game/createGameScene.js";
 import { GAME_CONFIG } from "./core/gameConfig.js";
-import MathematicsChallenge from "./ui/MathematicsChallenge.jsx";
+import _MathematicsChallenge from "./ui/MathematicsChallenge.jsx";
 
 export default function App() {
   const mountRef = useRef(null);
@@ -94,7 +94,7 @@ export default function App() {
       </aside>
 
       {selectedWorld?.id === "mathematics" ? (
-        <MathematicsChallenge onClose={closeWorld} />
+        <_MathematicsChallenge onClose={closeWorld} />
       ) : selectedWorld ? (
         <div className="modal-backdrop" role="presentation" onClick={closeWorld}>
           <section
