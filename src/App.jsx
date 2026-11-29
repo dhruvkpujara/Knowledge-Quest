@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createGameScene } from "./game/createGameScene.js";
 import { GAME_CONFIG } from "./core/gameConfig.js";
+import MathematicsChallenge from "./ui/MathematicsChallenge.jsx";
 
 export default function App() {
   const mountRef = useRef(null);
@@ -26,6 +27,8 @@ export default function App() {
 
     return () => game?.dispose();
   }, []);
+
+  const closeWorld = () => setSelectedWorld(null);
 
   return (
     <main className="game-shell">
@@ -73,11 +76,7 @@ export default function App() {
           <span className="control-title">MOVE</span>
           <div className="key-cluster" aria-label="W A S D keys">
             <kbd>W</kbd>
-            <div>
-              <kbd>A</kbd>
-              <kbd>S</kbd>
-              <kbd>D</kbd>
-            </div>
+            <div><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
           </div>
         </div>
         <div className="control-divider" />
@@ -94,8 +93,10 @@ export default function App() {
         </div>
       </aside>
 
-      {selectedWorld && (
-        <div className="modal-backdrop" role="presentation" onClick={() => setSelectedWorld(null)}>
+      {selectedWorld?.id === "mathematics" ? (
+        <MathematicsChallenge onClose={closeWorld} />
+      ) : selectedWorld ? (
+        <div className="modal-backdrop" role="presentation" onClick={closeWorld}>
           <section
             className="portal-modal"
             role="dialog"
@@ -109,12 +110,10 @@ export default function App() {
               This world entrance is ready for its next development milestone. Your adventure will
               begin here.
             </p>
-            <button type="button" onClick={() => setSelectedWorld(null)}>
-              Back to the Knowledge Hub
-            </button>
+            <button type="button" onClick={closeWorld}>Back to the Knowledge Hub</button>
           </section>
         </div>
-      )}
+      ) : null}
       <div className="bottom-note">MILESTONE 1 · THE HUB IS YOURS TO EXPLORE</div>
     </main>
   );
