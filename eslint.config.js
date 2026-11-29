@@ -4,7 +4,7 @@ import globals from "globals";
 export default [
   { ignores: ["dist/**", "node_modules/**", "coverage/**"] },
   {
-    files: ["src/**/*.{js,jsx}", "vite.config.js", "eslint.config.js"],
+    files: ["src/**/*.{js,jsx}", "vite.config.js", "eslint.config.js", "playwright.config.js", "tests/**/*.{js,jsx}"],
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "module",
