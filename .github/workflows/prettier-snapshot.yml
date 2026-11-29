@@ -1,0 +1,31 @@
+name: Temporary Prettier Snapshot
+
+on:
+  push:
+    branches: [feature/12-number-foundations]
+
+permissions:
+  contents: read
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --legacy-peer-deps --no-audit --no-fund
+      - name: Format changed files
+        run: |
+          npx prettier --write src/economy/rewardLedger.js src/learning/mathematics/numberFoundations.test.js src/ui/mathematics-challenge.css src/ui/MathematicsChallenge.jsx
+          mkdir -p /tmp/formatted
+          cp src/economy/rewardLedger.js src/learning/mathematics/numberFoundations.test.js src/ui/mathematics-challenge.css src/ui/MathematicsChallenge.jsx /tmp/formatted/
+          cd /tmp
+          zip -q -r formatted-source.zip formatted
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prettier-formatted-source
+          path: /tmp/formatted-source.zip
+          retention-days: 1
