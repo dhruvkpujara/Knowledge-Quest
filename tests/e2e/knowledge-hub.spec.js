@@ -33,6 +33,7 @@ test("player can approach a portal and enter it with E", async ({ page }) => {
   await gameCanvas.focus();
   await page.keyboard.down("w");
   await page.keyboard.down("d");
+  await expect(page.getByRole("status")).toContainText("Movement controls active.");
 
   const sciencePortal = page.getByTestId("portal-science");
   await expect(sciencePortal.getByText("PRESS E")).toBeVisible({ timeout: 4_500 });
