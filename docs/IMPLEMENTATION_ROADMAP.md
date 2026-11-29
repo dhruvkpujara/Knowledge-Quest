@@ -12,6 +12,7 @@ Each task has a GitHub Issue and a detailed implementation document. Do not star
 | 6 | Browser smoke tests and accessibility | [#6](https://github.com/dhruvkpujara/Knowledge-Quest/issues/6) | [M1-06](tasks/m1-06-browser-quality.md) | Ready after #2 |
 | 7 | GitHub Pages staging/production flow | [#7](https://github.com/dhruvkpujara/Knowledge-Quest/issues/7) | [M1-07](tasks/m1-07-pages-deployment.md) | In progress |
 | 8 | GitHub Projects board setup | [#9](https://github.com/dhruvkpujara/Knowledge-Quest/issues/9) | [M1-08](tasks/m1-08-project-board-setup.md) | Owner action |
+| 9 | Deterministic npm lockfile and installs | [#10](https://github.com/dhruvkpujara/Knowledge-Quest/issues/10) | [M1-09](tasks/m1-09-dependency-lockfile.md) | Ready |
 
 ## Later product phases
 - Four main portal entry points and grade/difficulty selection.
