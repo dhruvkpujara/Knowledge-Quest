@@ -48,7 +48,7 @@ export default function App() {
         <p className="panel-kicker">CHOOSE YOUR ADVENTURE</p>
         <h2>Four worlds. One quest.</h2>
         <p className="panel-copy">
-          Walk towards a portal and press <kbd>E</kbd> to enter.
+          Click the world to activate controls. Walk to a portal and press <kbd>E</kbd> to enter.
         </p>
         <div className="portal-list">
           {GAME_CONFIG.worlds.map((world) => (
