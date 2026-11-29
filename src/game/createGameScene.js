@@ -142,9 +142,7 @@ export function createGameScene(container, callbacks = {}) {
     );
   };
   const onPointerMove = (event) => {
-    if (pointerLocked) {
-      rotateCamera(event.movementX, event.movementY);
-    } else if (dragging && lastPointer) {
+    if (!pointerLocked && dragging && lastPointer) {
       rotateCamera(event.clientX - lastPointer.x, event.clientY - lastPointer.y);
       lastPointer = { x: event.clientX, y: event.clientY };
     }
