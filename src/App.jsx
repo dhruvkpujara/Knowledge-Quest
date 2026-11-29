@@ -55,17 +55,20 @@ export default function App() {
         </p>
         <div className="portal-list">
           {GAME_CONFIG.worlds.map((world) => (
-            <div
+            <button
+              type="button"
               className={`portal-item portal-item-${world.id} ${
                 focusedPortal?.id === world.id ? "is-focused" : ""
               }`}
               key={world.id}
               data-testid={`portal-${world.id}`}
+              onClick={() => setSelectedWorld(world)}
+              aria-label={`Enter ${world.label} world`}
             >
               <span className="portal-dot" />
               <span>{world.label}</span>
               {focusedPortal?.id === world.id && <span className="portal-hint">PRESS E</span>}
-            </div>
+            </button>
           ))}
         </div>
         <p className="scene-status" role="status" aria-live="polite">
