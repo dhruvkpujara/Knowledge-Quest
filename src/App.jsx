@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createGameScene } from "./game/createGameScene.js";
 import { GAME_CONFIG } from "./core/gameConfig.js";
+import _MathematicsChallenge from "./ui/MathematicsChallenge.jsx";
 
 export default function App() {
   const mountRef = useRef(null);
@@ -27,6 +28,8 @@ export default function App() {
     return () => game?.dispose();
   }, []);
 
+  const closeWorld = () => setSelectedWorld(null);
+
   return (
     <main className="game-shell">
       <div className="scene-host" ref={mountRef} aria-label="Knowledge Quest 3D scene" />
@@ -52,15 +55,20 @@ export default function App() {
         </p>
         <div className="portal-list">
           {GAME_CONFIG.worlds.map((world) => (
-            <div
-              className={`portal-item portal-item-${world.id} ${focusedPortal?.id === world.id ? "is-focused" : ""}`}
+            <button
+              type="button"
+              className={`portal-item portal-item-${world.id} ${
+                focusedPortal?.id === world.id ? "is-focused" : ""
+              }`}
               key={world.id}
               data-testid={`portal-${world.id}`}
+              onClick={() => setSelectedWorld(world)}
+              aria-label={`Enter ${world.label} world`}
             >
               <span className="portal-dot" />
               <span>{world.label}</span>
               {focusedPortal?.id === world.id && <span className="portal-hint">PRESS E</span>}
-            </div>
+            </button>
           ))}
         </div>
         <p className="scene-status" role="status" aria-live="polite">
@@ -94,8 +102,10 @@ export default function App() {
         </div>
       </aside>
 
-      {selectedWorld && (
-        <div className="modal-backdrop" role="presentation" onClick={() => setSelectedWorld(null)}>
+      {selectedWorld?.id === "mathematics" ? (
+        <_MathematicsChallenge onClose={closeWorld} />
+      ) : selectedWorld ? (
+        <div className="modal-backdrop" role="presentation" onClick={closeWorld}>
           <section
             className="portal-modal"
             role="dialog"
@@ -109,12 +119,12 @@ export default function App() {
               This world entrance is ready for its next development milestone. Your adventure will
               begin here.
             </p>
-            <button type="button" onClick={() => setSelectedWorld(null)}>
+            <button type="button" onClick={closeWorld}>
               Back to the Knowledge Hub
             </button>
           </section>
         </div>
-      )}
+      ) : null}
       <div className="bottom-note">MILESTONE 1 · THE HUB IS YOURS TO EXPLORE</div>
     </main>
   );
