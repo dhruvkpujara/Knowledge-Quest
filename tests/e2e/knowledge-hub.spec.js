@@ -43,8 +43,6 @@ test("player can approach a portal and enter it with E", async ({ page }) => {
   await expect(page.getByRole("dialog")).toContainText("Science");
 });
 
-
-
 test("Mathematics portal launches Number Foundations and completes its first challenge once", async ({
   page
 }) => {
