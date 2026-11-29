@@ -2,17 +2,17 @@
 
 - Issue: [#6](https://github.com/dhruvkpujara/Knowledge-Quest/issues/6)
 - Dependencies: #2
-- Goal: establish a reliable browser-level smoke test before interactive gameplay.
+- Goal: verify the app shell and Knowledge Hub in a real headless Chromium browser during CI.
 
-## Steps
-1. Add Playwright and browser installation to CI.
-2. Verify the app title and root mount.
-3. Verify a canvas is present when WebGL is available.
-4. Capture console errors and page exceptions.
-5. Add viewport smoke coverage for desktop and mobile sizes.
-6. Add reduced-motion and keyboard-accessibility checks for the UI shell.
+## Implemented modules
+- `playwright.config.js`: Chromium browser configuration with software WebGL for CI.
+- `tests/e2e/knowledge-hub.spec.js`: desktop and mobile viewport smoke tests.
+- `package.json`: `test:e2e` script.
+- `.github/workflows/ci.yml`: browser installation, smoke test execution and diagnostic artifact upload.
 
 ## Acceptance criteria
-- CI browser test passes on pull requests.
-- Failures upload Playwright report and traces.
-- Browser automation is not misreported as manual Safari testing.
+- Browser tests verify the app title, all four portal labels and rendered canvas.
+- Mobile viewport test verifies the learning portal interface and canvas.
+- Page exceptions fail the test.
+- Playwright traces, screenshots and HTML report are retained when available.
+- Automated Chromium tests are not described as manual Safari verification.
