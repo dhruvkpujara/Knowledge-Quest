@@ -100,10 +100,18 @@ h1 {
   font-size: 0.78rem;
 }
 
-.world-mathematics { border-color: #69a8ef; }
-.world-science { border-color: #5ed1a4; }
-.world-reasoning { border-color: #c29af5; }
-.world-coding { border-color: #eab76a; }
+.world-mathematics {
+  border-color: #69a8ef;
+}
+.world-science {
+  border-color: #5ed1a4;
+}
+.world-reasoning {
+  border-color: #c29af5;
+}
+.world-coding {
+  border-color: #eab76a;
+}
 
 .scene-status {
   margin: 22px 0 0;
