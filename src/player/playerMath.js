@@ -20,6 +20,9 @@ export function getMovementVector(forwardInput, rightInput, cameraYaw) {
     z /= length;
   }
 
+  if (Object.is(x, -0)) x = 0;
+  if (Object.is(z, -0)) z = 0;
+
   return { x, z };
 }
 
