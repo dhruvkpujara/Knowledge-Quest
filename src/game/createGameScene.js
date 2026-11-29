@@ -18,8 +18,10 @@ const CAMERA_CONFIG = Object.freeze({
 });
 
 function isTypingTarget(target) {
-  return target instanceof HTMLElement &&
-    (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
+  return (
+    target instanceof HTMLElement &&
+    (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))
+  );
 }
 
 export function createGameScene(container, callbacks = {}) {
@@ -88,7 +90,11 @@ export function createGameScene(container, callbacks = {}) {
   const onKeyDown = (event) => {
     if (isTypingTarget(event.target)) return;
     const key = event.key.toLowerCase();
-    if (["w", "a", "s", "d", "e", "arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(key)) {
+    if (
+      ["w", "a", "s", "d", "e", "arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(
+        key
+      )
+    ) {
       event.preventDefault();
     }
     keys.add(key);
@@ -178,8 +184,11 @@ export function createGameScene(container, callbacks = {}) {
   const lookTarget = new THREE.Vector3();
 
   const updatePlayer = (delta) => {
-    const forward = Number(keys.has("w") || keys.has("arrowup")) - Number(keys.has("s") || keys.has("arrowdown"));
-    const right = Number(keys.has("d") || keys.has("arrowright")) - Number(keys.has("a") || keys.has("arrowleft"));
+    const forward =
+      Number(keys.has("w") || keys.has("arrowup")) - Number(keys.has("s") || keys.has("arrowdown"));
+    const right =
+      Number(keys.has("d") || keys.has("arrowright")) -
+      Number(keys.has("a") || keys.has("arrowleft"));
     const direction = getMovementVector(forward, right, cameraYaw);
     movement.set(direction.x, 0, direction.z);
 

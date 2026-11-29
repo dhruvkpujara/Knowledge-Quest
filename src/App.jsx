@@ -73,7 +73,11 @@ export default function App() {
           <span className="control-title">MOVE</span>
           <div className="key-cluster" aria-label="W A S D keys">
             <kbd>W</kbd>
-            <div><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
+            <div>
+              <kbd>A</kbd>
+              <kbd>S</kbd>
+              <kbd>D</kbd>
+            </div>
           </div>
         </div>
         <div className="control-divider" />
@@ -102,9 +106,12 @@ export default function App() {
             <p className="panel-kicker">PORTAL DISCOVERED</p>
             <h2 id="portal-modal-title">{selectedWorld.label}</h2>
             <p>
-              This world entrance is ready for its next development milestone. Your adventure will begin here.
+              This world entrance is ready for its next development milestone. Your adventure will
+              begin here.
             </p>
-            <button type="button" onClick={() => setSelectedWorld(null)}>Back to the Knowledge Hub</button>
+            <button type="button" onClick={() => setSelectedWorld(null)}>
+              Back to the Knowledge Hub
+            </button>
           </section>
         </div>
       )}

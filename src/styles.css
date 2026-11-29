@@ -193,7 +193,9 @@ kbd {
   background: rgb(255 255 255 / 4%);
   color: #dbe7f1;
   font-size: 0.82rem;
-  transition: background 160ms ease, border-color 160ms ease;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease;
 }
 
 .portal-item.is-focused {
@@ -209,10 +211,18 @@ kbd {
   box-shadow: 0 0 12px currentColor;
 }
 
-.portal-item-mathematics { color: #75c9ff; }
-.portal-item-science { color: #72e5b7; }
-.portal-item-reasoning { color: #d0a8ff; }
-.portal-item-coding { color: #ffd08a; }
+.portal-item-mathematics {
+  color: #75c9ff;
+}
+.portal-item-science {
+  color: #72e5b7;
+}
+.portal-item-reasoning {
+  color: #d0a8ff;
+}
+.portal-item-coding {
+  color: #ffd08a;
+}
 
 .portal-item span:nth-child(2) {
   color: #e5edf5;

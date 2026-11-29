@@ -28,11 +28,7 @@ describe("third-person movement math", () => {
   });
 
   it("pushes the player out of an obstacle", () => {
-    const result = resolveObstacleCollision(
-      { x: 0, z: 0 },
-      [{ x: 0, z: 0, radius: 1 }],
-      0.5
-    );
+    const result = resolveObstacleCollision({ x: 0, z: 0 }, [{ x: 0, z: 0, radius: 1 }], 0.5);
     expect(Math.hypot(result.x, result.z)).toBeCloseTo(1.5);
   });
 

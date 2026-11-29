@@ -14,10 +14,7 @@ function addPath(group, start, end, material) {
     const amount = index / (steps + 1);
     const x = THREE.MathUtils.lerp(start.x, end.x, amount);
     const z = THREE.MathUtils.lerp(start.z, end.z, amount);
-    const stone = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.64, 0.72, 0.16, 6),
-      material
-    );
+    const stone = new THREE.Mesh(new THREE.CylinderGeometry(0.64, 0.72, 0.16, 6), material);
     stone.position.set(x, 0.9, z);
     stone.rotation.y = (index % 2) * 0.24;
     stone.receiveShadow = true;
@@ -60,29 +57,27 @@ export function createKnowledgeHub() {
   islandBody.receiveShadow = true;
   group.add(islandBody);
 
-  const top = new THREE.Mesh(
-    new THREE.CylinderGeometry(12.45, 12.3, 0.42, 64),
-    grassMaterial
-  );
+  const top = new THREE.Mesh(new THREE.CylinderGeometry(12.45, 12.3, 0.42, 64), grassMaterial);
   top.position.y = 0.72;
   top.receiveShadow = true;
   top.castShadow = true;
   group.add(top);
 
-  const underside = new THREE.Mesh(
-    new THREE.ConeGeometry(8.55, 3.6, 48, 1, true),
-    rockMaterial
-  );
+  const underside = new THREE.Mesh(new THREE.ConeGeometry(8.55, 3.6, 48, 1, true), rockMaterial);
   underside.position.y = -4.05;
   underside.rotation.y = 0.08;
   underside.castShadow = true;
   group.add(underside);
 
   const rockPositions = [
-    [-8.4, -2.8, -5.1, 1.1], [7.7, -3.1, -6.2, 1.3],
-    [-6.4, -3.7, 6.4, 1.25], [6.6, -2.9, 6.1, 0.9],
-    [-1.2, -4.2, -8.1, 0.8], [2.5, -3.6, 7.8, 1.05],
-    [-9.5, -3.6, 1.8, 0.75], [9.2, -3.5, -1.5, 0.85]
+    [-8.4, -2.8, -5.1, 1.1],
+    [7.7, -3.1, -6.2, 1.3],
+    [-6.4, -3.7, 6.4, 1.25],
+    [6.6, -2.9, 6.1, 0.9],
+    [-1.2, -4.2, -8.1, 0.8],
+    [2.5, -3.6, 7.8, 1.05],
+    [-9.5, -3.6, 1.8, 0.75],
+    [9.2, -3.5, -1.5, 0.85]
   ];
   for (const [x, y, z, scale] of rockPositions) {
     const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(1, 0), rockMaterial);
@@ -128,8 +123,12 @@ export function createKnowledgeHub() {
   group.add(crystalRing);
 
   const treePositions = [
-    [-10.2, -7.4, 0.85], [-10.3, 7.1, 0.9], [10.3, 7.1, 0.85],
-    [10.4, -7.2, 0.92], [-4.5, -10.3, 0.72], [4.5, 10.1, 0.75]
+    [-10.2, -7.4, 0.85],
+    [-10.3, 7.1, 0.9],
+    [10.3, 7.1, 0.85],
+    [10.4, -7.2, 0.92],
+    [-4.5, -10.3, 0.72],
+    [4.5, 10.1, 0.75]
   ];
   for (const [x, z, scale] of treePositions) {
     addTree(group, x, z, scale);

@@ -33,7 +33,11 @@ export function clampToIsland(position, radius = PLAYER_TUNING.islandRadius) {
   return { x: position.x * scale, z: position.z * scale };
 }
 
-export function resolveObstacleCollision(position, obstacles, playerRadius = PLAYER_TUNING.collisionRadius) {
+export function resolveObstacleCollision(
+  position,
+  obstacles,
+  playerRadius = PLAYER_TUNING.collisionRadius
+) {
   let x = position.x;
   let z = position.z;
 
@@ -57,7 +61,11 @@ export function resolveObstacleCollision(position, obstacles, playerRadius = PLA
   return { x, z };
 }
 
-export function findNearestPortal(position, portals, maxDistance = PLAYER_TUNING.portalInteractionRadius) {
+export function findNearestPortal(
+  position,
+  portals,
+  maxDistance = PLAYER_TUNING.portalInteractionRadius
+) {
   let nearest = null;
   let nearestDistance = maxDistance;
 

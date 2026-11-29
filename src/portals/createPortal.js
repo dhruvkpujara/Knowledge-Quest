@@ -47,10 +47,7 @@ export function createPortal(portalData) {
     roughness: 0.75
   });
 
-  const base = new THREE.Mesh(
-    new THREE.CylinderGeometry(1.45, 1.58, 0.28, 32),
-    stoneMaterial
-  );
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.58, 0.28, 32), stoneMaterial);
   base.position.y = -0.72;
   base.receiveShadow = true;
   base.castShadow = true;
