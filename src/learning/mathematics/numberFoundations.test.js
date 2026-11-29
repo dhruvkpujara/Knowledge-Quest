@@ -10,9 +10,9 @@ import {
 describe("Number Foundations learning engine", () => {
   it("starts at Grade 6 and adapts upward after a correct streak", () => {
     expect(DIFFICULTY_TIERS[0].id).toBe("grade-6");
-    expect(
-      getNextDifficulty({ currentTier: "grade-6", correctStreak: 1, isCorrect: true })
-    ).toBe("grade-6-plus");
+    expect(getNextDifficulty({ currentTier: "grade-6", correctStreak: 1, isCorrect: true })).toBe(
+      "grade-6-plus"
+    );
     expect(
       getNextDifficulty({ currentTier: "grade-6-plus", correctStreak: 1, isCorrect: true })
     ).toBe("grade-7");
